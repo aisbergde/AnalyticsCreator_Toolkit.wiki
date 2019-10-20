@@ -1,16 +1,13 @@
-# Comparing Repositories
-
-- [Comparing Repositories](#comparing-repositories)
-  - [objects to compare](#objects-to-compare)
-    - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
-    - [simple objects to compare by name](#simple-objects-to-compare-by-name)
-  - [data comparing tools](#data-comparing-tools)
-    - [Visual Studio - SQL Server Data Tools](#visual-studio---sql-server-data-tools)
-      - [isues and open questions](#isues-and-open-questions)
-        - [How to define an individual Comparison Key?](#how-to-define-an-individual-comparison-key)
-        - [Requested to add or change UK definitions directly in AC](#requested-to-add-or-change-uk-definitions-directly-in-ac)
-    - [SQL Data Examiner](#sql-data-examiner)
-  - [RepoManipulator](#repomanipulator)
+- [objects to compare](#objects-to-compare)
+  - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
+  - [simple objects to compare by name](#simple-objects-to-compare-by-name)
+- [data comparing tools](#data-comparing-tools)
+  - [Visual Studio - SQL Server Data Tools](#visual-studio---sql-server-data-tools)
+    - [isues and open questions](#isues-and-open-questions)
+      - [How to define an individual Comparison Key?](#how-to-define-an-individual-comparison-key)
+      - [Requested to add or change UK definitions directly in AC](#requested-to-add-or-change-uk-definitions-directly-in-ac)
+  - [SQL Data Examiner](#sql-data-examiner)
+- [RepoManipulator](#repomanipulator)
 
 
 Working on several AC Projects, it is useful to compare objects and their content in different repositories and to merge content from one repositoy into another 
@@ -21,9 +18,9 @@ Working on several AC Projects, it is useful to compare objects and their conten
 - predfined transformations
 - ... 
 
-## objects to compare
+# objects to compare
 
-### simple objects to compare by ID
+## simple objects to compare by ID
 
 Some objects are used and referenced by ID. Comparing these objects the content per ID should be keept.
 
@@ -33,7 +30,7 @@ Some objects are used and referenced by ID. Comparing these objects the content 
 *it the same [PreTransID] has different meaning in different repositories, you have an issue! Try to use the same predefined transformations in all your repositories.* 
 - ... 
 
-### simple objects to compare by name
+## simple objects to compare by name
 
 Some objects are used and referenced by Name. The name should be used to compare these objects, but not the ID
 - **makros**  
@@ -50,14 +47,14 @@ compare by [Param_Name]
 - **skripts**  
 [CFG].[SCRIPTS]
 
-## data comparing tools
+# data comparing tools
 
 There are free and paid data comparing tools on the market. 
 
 Here is an overview
 https://dbmstools.com/data-compare-tools/sqlserver
 
-### Visual Studio - SQL Server Data Tools
+## Visual Studio - SQL Server Data Tools
 if you work with Visual Studio you can use the SQL Server Data Tools. 
 
 Locate the tool in Menu > Tools > SQL Server New Data Comparison
@@ -77,15 +74,15 @@ Here are the results:
 
 ![vs_dc_result](img/vs_dc_result.jpg)
 
-#### isues and open questions
+### isues and open questions
 
-##### How to define an individual Comparison Key?
+#### How to define an individual Comparison Key?
 
 It looks line in VS Data Compare you can't define your own Comparison Key. For example if you would like to compare OBJECT_SCRIPTS you can't define to use only [Name] as alternative unique key. You can only use keys defined in the source. And you can't compare views because view have no PK or UK.
 
 *If it is possible to define own Comparison Keys or to compare views, please describe this here in the WIKI!* I did not search because I use "SQL Data Examiner".
 
-##### Requested to add or change UK definitions directly in AC
+#### Requested to add or change UK definitions directly in AC
 Currently there is no UK defined in [CFG].[PARAM_Values] and we can't select the UK by name.
 
 We requested some feature request in the AC Bug tracker:
@@ -95,12 +92,12 @@ https://www.analyticscreator.com/mantisbt/view.php?id=284
 - 0000285: [CFG].[OBJECT_SCRIPTS] - change the UK from (Table, Name) to a stronger (Name)  
 https://www.analyticscreator.com/mantisbt/view.php?id=285
 
-### SQL Data Examiner
+## SQL Data Examiner
 http://www.sqlaccessories.com/sql-data-examiner/
 
 I am using the commercial "SQL Data Examiner" since 2005. Here I could explain how to use, if requested.
 
 
-## RepoManipulator
+# RepoManipulator
 
 A RepoManipulator database will be published here to connect with 2 AC repositories and make repository manipulation easier.
