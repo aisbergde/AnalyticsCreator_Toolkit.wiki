@@ -1,0 +1,106 @@
+# Comparing Repositories
+
+- [Comparing Repositories](#comparing-repositories)
+  - [objects to compare](#objects-to-compare)
+    - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
+    - [simple objects to compare by name](#simple-objects-to-compare-by-name)
+  - [data comparing tools](#data-comparing-tools)
+    - [Visual Studio - SQL Server Data Tools](#visual-studio---sql-server-data-tools)
+      - [isues and open questions](#isues-and-open-questions)
+        - [How to define an individual Comparison Key?](#how-to-define-an-individual-comparison-key)
+        - [Requested to add or change UK definitions directly in AC](#requested-to-add-or-change-uk-definitions-directly-in-ac)
+    - [SQL Data Examiner](#sql-data-examiner)
+  - [RepoManipulator](#repomanipulator)
+
+
+Working on several AC Projects, it is useful to compare objects and their content in different repositories and to merge content from one repositoy into another 
+- parameters
+- makros
+- object scripts
+- skripts
+- predfined transformations
+- ... 
+
+## objects to compare
+
+### simple objects to compare by ID
+
+Some objects are used and referenced by ID. Comparing these objects the content per ID should be keept.
+
+- **predfined transformations**  
+[CFG].[PREDEFINED_TRANSFORMATIONS]  
+[PreTransID] need to be used to compare  
+*it the same [PreTransID] has different meaning in different repositories, you have an issue! Try to use the same predefined transformations in all your repositories.* 
+- ... 
+
+### simple objects to compare by name
+
+Some objects are used and referenced by Name. The name should be used to compare these objects, but not the ID
+- **makros**  
+[CFG].[MACROS]  
+compare by [MacroName]
+- **object scripts**  
+[CFG].[OBJECT_SCRIPTS]  
+the unique key used in AC is ([Table], [Name]),  
+but [Table] can be NULL and for easy usage it is a good idea to use unique [Name] in to:  
+compare by [Name]
+- **parameters**  
+[CFG].[PARAM_VALUES]  
+compare by [Param_Name]
+- **skripts**  
+[CFG].[SCRIPTS]
+
+## data comparing tools
+
+There are free and paid data comparing tools on the market. 
+
+Here is an overview
+https://dbmstools.com/data-compare-tools/sqlserver
+
+### Visual Studio - SQL Server Data Tools
+if you work with Visual Studio you can use the SQL Server Data Tools. 
+
+Locate the tool in Menu > Tools > SQL Server New Data Comparison
+
+![VS Data Compare - New Data Comparison](img/vs_open_dc.jpg)
+
+Select the databases to compare
+
+Select the objects to compare.
+It is important to distinguish between objects wich should be compared by name and objects to compare by ID. To compare objects by name exlude the ID-Column and change the Comparison Key from PK_xyz (which is the ID) to UK_xyz (which is the unique key based on other fields).
+
+
+![VS Data Compare - Select Objects and Columns](img/vs_dc_select_objects_and_columns.jpg)
+
+
+Here are the results:
+
+![vs_dc_result](img/vs_dc_result.jpg)
+
+#### isues and open questions
+
+##### How to define an individual Comparison Key?
+
+It looks line in VS Data Compare you can't define your own Comparison Key. For example if you would like to compare OBJECT_SCRIPTS you can't define to use only [Name] as alternative unique key. You can only use keys defined in the source. And you can't compare views because view have no PK or UK.
+
+*If it is possible to define own Comparison Keys or to compare views, please describe this here in the WIKI!* I did not search because I use "SQL Data Examiner".
+
+##### Requested to add or change UK definitions directly in AC
+Currently there is no UK defined in [CFG].[PARAM_Values] and we can't select the UK by name.
+
+We requested some feature request in the AC Bug tracker:
+
+- 0000284: [CFG].[PARAM_VALUES] - create UK based on Param_Value to enable the usage of VS Data Compare based on UK  
+https://www.analyticscreator.com/mantisbt/view.php?id=284
+- 0000285: [CFG].[OBJECT_SCRIPTS] - change the UK from (Table, Name) to a stronger (Name)  
+https://www.analyticscreator.com/mantisbt/view.php?id=285
+
+### SQL Data Examiner
+http://www.sqlaccessories.com/sql-data-examiner/
+
+I am using the commercial "SQL Data Examiner" since 2005. Here I could explain how to use, if requested.
+
+
+## RepoManipulator
+
+A RepoManipulator database will be published here to connect with 2 AC repositories and make repository manipulation easier.
