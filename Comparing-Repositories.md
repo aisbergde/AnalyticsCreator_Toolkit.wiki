@@ -99,6 +99,18 @@ http://www.sqlaccessories.com/sql-data-examiner/
 
 I am using the commercial "SQL Data Examiner" since 2005. Here I could explain how to use, if requested.
 
+Comparing projects are located in the repo at
+
+AnalyticsCreator_Toolkit\SQL Data Examiner\projects
+
+It is easy to define customer keys:
+
+![sql_data_examiner_custom_key](img/sql_data_examiner_custom_key.jpg)
+
+These are the results:
+
+![sql_data_examiner_results](img/sql_data_examiner_results.jpg)
+
 
 # RepoManipulator
 
