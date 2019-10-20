@@ -74,6 +74,8 @@ Here are the results:
 
 ![vs_dc_result](img/vs_dc_result.jpg)
 
+Select objects to add or to udate and create change scripts.
+
 ### isues and open questions
 
 #### How to define an individual Comparison Key?
