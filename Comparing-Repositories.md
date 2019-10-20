@@ -9,6 +9,7 @@
   - [SQL Data Examiner](#sql-data-examiner)
 - [RepoManipulator](#repomanipulator)
 
+# objects to compare
 
 Working on several AC Projects, it is useful to compare objects and their content in different repositories and to merge content from one repositoy into another 
 - parameters
@@ -18,7 +19,11 @@ Working on several AC Projects, it is useful to compare objects and their conten
 - predfined transformations
 - ... 
 
-# objects to compare
+You can use repository templates containing objects to be reused. Then you can **use data comparing tools to merge data from one repository into a second**.
+
+See an example AC tree with some macros, scripts and object scripts:
+
+![ac_tree_macro_script_objectscript](img/ac_tree_macro_script_objectscript.jpg)
 
 ## simple objects to compare by ID
 
