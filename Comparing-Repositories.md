@@ -85,7 +85,7 @@ Select objects to add or to udate and create change scripts.
 
 #### How to define an individual Comparison Key?
 
-It looks line in VS Data Compare you can't define your own Comparison Key. For example if you would like to compare OBJECT_SCRIPTS you can't define to use only [Name] as alternative unique key. You can only use keys defined in the source. And you can't compare views because view have no PK or UK.
+It looks like in VS Data Compare you can't define your own Comparison Key. For example if you would like to compare OBJECT_SCRIPTS you can't define to use only [Name] as alternative unique key. You can only use keys defined in the source. And you can't compare views because view have no PK or UK.
 
 *If it is possible to define own Comparison Keys or to compare views, please describe this here in the WIKI!* I did not search because I use "SQL Data Examiner".
 
