@@ -1,2 +1,2 @@
-- [[How to compare repositories|How_to_compare_repositories]]
+- [[How to compare repositories]]
 - [[RepoManipulator]]
