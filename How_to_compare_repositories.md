@@ -7,6 +7,7 @@
       - [How to define an individual Comparison Key?](#how-to-define-an-individual-comparison-key)
       - [Requested to add or change UK definitions directly in AC](#requested-to-add-or-change-uk-definitions-directly-in-ac)
   - [SQL Data Examiner](#sql-data-examiner)
+- [Version Control on locally saved repositories](#version-control-on-locally-saved-repositories)
 - [RepoManipulator](#repomanipulator)
 
 # objects to compare
@@ -116,7 +117,20 @@ These are the results:
 
 ![sql_data_examiner_results](img/sql_data_examiner_results.jpg)
 
+# Version Control on locally saved repositories
+
+Save repositories localy (AC: Shift + 'Save' Button). These scripts contain the whole repository including data. 
+
+Currently some schemas are not included in the script. You can restore repository scripts using the AC (AC: Shift + 'Open' button) and AC will create or overwrite a repository database. 
+
+If you want to restore a repository from a script without AC, you need to create required schemas in the target database: CFG, INTERN.
+
+**Using version control like GIT**, different versions can be compared. This could work for a few changes. It can also be useful to compare the status before and after a repository update with a new version of the AC.
+
+Here we see that a new predefined transformation has been added:
+
+![repo_script_compare_versions](img/repo_script_compare_versions.jpg)
 
 # RepoManipulator
 
-A RepoManipulator database will be published here to connect with 2 AC repositories and make repository manipulation easier.
+A [RepoManipulator](RepoManipulator.md) database can connect to 2 AC repositories and simplify the manipulation of repositories.
