@@ -133,4 +133,4 @@ Here we see that a new predefined transformation has been added:
 
 # RepoManipulator
 
-A [RepoManipulator](RepoManipulator.md) database can connect to 2 AC repositories and simplify the manipulation of repositories.
+A [[RepoManipulator]] database can connect to 2 AC repositories and simplify the manipulation of repositories.
