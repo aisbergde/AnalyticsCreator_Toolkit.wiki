@@ -101,7 +101,11 @@ Some union transformations are required to combine object from Repo1 and Repo2
 
 ## Missing1, Missing2 - Rows, existing in one repository but missing in the second repository
 
-It is hard to insert missing objects in the right sequence. 
+**The best way is to use AC!** 
+
+[[Best practice#ac-cloud-export-and-import]]
+
+If we want to do this manuelly it is more complicated, and it is possible. But it is hard to insert missing objects in the right sequence. 
 
 - It is easy to detect and to insert simple object like connectors, sources, source colums, macros, packages, schemas, simple tables
 - it is a little bit more complicated to insert missing tables, if these tables are "virtual tables" related to transformations
