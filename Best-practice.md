@@ -1,0 +1,196 @@
+- [check for a new version on each start](#check-for-a-new-version-on-each-start)
+- [AC Settings](#ac-settings)
+  - [SQL Server Settings: LocalDB vs SQL Server](#sql-server-settings-localdb-vs-sql-server)
+  - [Save repositories as Backup or Skript](#save-repositories-as-backup-or-skript)
+- [New projects](#new-projects)
+  - [Configure hidden parameters (HIST_ID_FIELDNAME, HIST_DATEFROM_FIELDNAME, HIST_DATETO_FIELDNAME, VAULT_HUB_FIELDNAME)](#configure-hidden-parameters-hist_id_fieldname-hist_datefrom_fieldname-hist_dateto_fieldname-vault_hub_fieldname)
+  - [Template repositories](#template-repositories)
+    - [simple objects to compare by name](#simple-objects-to-compare-by-name)
+    - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
+- [AC Cloud: Export and Import](#ac-cloud-export-and-import)
+- [Bugtracker](#bugtracker)
+
+
+The recommendations are based on my subjective experience. Other ideas and additions are welcome.
+
+# check for a new version on each start
+
+AC will not inform you about new versions. If you use your local copy you could be outdated. 
+
+If several developers are working on the same repository using different versions of AC this could be dangerous: When you attach an existing repository the version of AC and the version of the repository are compared. A downgrade of the repository could happen.
+
+Launch AC from here: https://www.analyticscreator.com/AnalyticsCreator/publish.htm
+
+Don't click "Install", but click the "launch" link: https://www.analyticscreator.com/AnalyticsCreator/AnalyticsCreator.application
+
+![](img/ac_launch.jpg)
+
+You don't need to do visit this website every time. A small file is downloaded and you can find it in your download folder and start this file from there. It will check for a new version and download it. My is located here:
+
+"d:\Users\ggoer\Downloads\AnalyticsCreator.application"
+
+# AC Settings
+
+Only when you start AC you can change settings:
+
+![](img/ac_settings_01.jpg)
+
+## SQL Server Settings: LocalDB vs SQL Server
+
+![](img/ac_settings_02.jpg)
+
+If you are the only developer and the features of SQL Server 2016 are sufficient, then LocalDB could be OK. 
+
+As soon as several developers should be able to access the repository at the same time, you need a real SQL Server instance.
+
+I also want to use features of SQL Server 2017, that doesn't work with the standard SQL Server 2016 LocalDB.
+
+## Save repositories as Backup or Skript
+
+Using **Backups** to save and restore repositories was the only option for a long time:
+- [+] Backups are fast
+- [-] acces to file system on the server is required ("UNC path to store backup")
+- [--] it is not possible to restore a backup to a SQL Server instance with an older version  
+  and this is a big issue!
+
+**Skripts** have been implemented to solve the backup issues:
+- [-] Using scripts is less performant than using backups
+- [+] Skrips are SQL code
+  - [++] can be executed on any SQL Server version
+  - can be read
+  - can be compared
+
+=> I suggest to use Skripts.
+
+# New projects
+
+## Configure hidden parameters (HIST_ID_FIELDNAME, HIST_DATEFROM_FIELDNAME, HIST_DATETO_FIELDNAME, VAULT_HUB_FIELDNAME)
+
+Some parameters should be configured at the beginning as they affect automatically generated columns and code. They should not be changed later. Thats why they are not shown in the AnalyticsCreator! 
+
+You can see all default parameters which are not settable using this query:
+
+```sql
+SELECT
+       Param_Name
+     , Default_Value
+     , Description
+     , Settable
+FROM
+     INTERN.PARAMETERS
+WHERE Settable = 0
+ORDER BY
+         Param_Name;
+```
+
+I don't like some default values, so I change change them directly in the repository.
+
+- HIST_ID_FIELDNAME
+  - default: SATZ_ID
+  - my default: Hist_Id
+- HIST_DATEFROM_FIELDNAME
+  - default: DAT_VON_HIST
+  - my default: HistDateFrom
+- HIST_DATETO_FIELDNAME
+  - default: DAT_BIS_HIST
+  - my default: HistDateTo
+- VAULT_HUB_FIELDNAME
+  - default: VAULT_HUB_ID
+  - my default: Tik (Time Independent Key)
+
+Of course, you cannot change the values in the INTERN.PARAMETERS table.
+
+The table CFG.PARAM_VALUES should be used to store the values. You can use a procedure to add or change entries.
+
+```sql
+EXEC CFG.SET_PARAM_VALUE
+     @ParamName = N'HIST_ID_FIELDNAME'
+   , @ParamValue = N'HistID';
+
+EXEC CFG.SET_PARAM_VALUE
+     @ParamName = N'HIST_DATEFROM_FIELDNAME'
+   , @ParamValue = N'HistDateFrom';
+
+EXEC CFG.SET_PARAM_VALUE
+     @ParamName = N'HIST_DATETO_FIELDNAME'
+   , @ParamValue = N'HistDateTo';
+
+EXEC CFG.SET_PARAM_VALUE
+     @ParamName = N'VAULT_HUB_FIELDNAME'
+   , @ParamValue = N'Tik';
+```
+
+You can also edit the content of the table directly.
+
+But much more easy is to use template repositories! Include also this hidden parameters in your template repositories and compare them against a new created repository: [[How to compare repositories]]
+
+## Template repositories
+Use template repositories:
+- adapt them as required
+- change and add settings
+- compare them against new created repositories: [[How to compare repositories]]
+
+### simple objects to compare by name
+
+Some objects are used and referenced by Name. The name should be used to compare these objects, but not the ID
+- **makros**  
+[CFG].[MACROS]  
+compare by [MacroName]
+- **object scripts**  
+[CFG].[OBJECT_SCRIPTS]  
+the unique key used in AC is ([Table], [Name]),  
+but [Table] can be NULL and for easy usage it is a good idea to use unique [Name] in to:  
+compare by [Name]
+- **parameters**  
+[CFG].[PARAM_VALUES]  
+compare by [Param_Name]
+- **skripts**  
+[CFG].[SCRIPTS]
+
+### simple objects to compare by ID
+
+Some objects are used and referenced by ID. Comparing these objects the content per ID should be keept.
+
+- **predfined transformations**  
+[CFG].[PREDEFINED_TRANSFORMATIONS]  
+[PreTransID] need to be used to compare  
+*it the same [PreTransID] has different meaning in different repositories, you have an issue! Try to use the same predefined transformations in all your repositories.* 
+
+# AC Cloud: Export and Import
+
+Objects with all required predecessors can be exported and imported.
+
+**export**
+
+![](img/ac_export_01.jpg)
+
+![](img/ac_export_02.jpg)
+
+**import**
+
+![](img/ac_import_01.jpg)
+
+![](img/ac_import_02.jpg)
+
+all required predecessors will be imported, used schemas will be created:
+
+![](img/ac_import_03.jpg)
+
+what happens if you import a persisted table a second time? 
+
+This happens. Bug or Feature?
+
+![](img/ac_import_04.jpg)
+
+It should not happen that a persisted table will persist different transformations at the same time. We will create a bug entry:
+
+- [ ] [0000298: Cloud import - a second source for the same persisted table is created on a repeated import](https://www.analyticscreator.com/mantisbt/view.php?id=298)
+
+
+There are some bugs:
+- Tables without predecessors are not imported.
+
+
+# Bugtracker
+
+use the [Bugtracker](https://www.analyticscreator.com/mantisbt/my_view_page.php)

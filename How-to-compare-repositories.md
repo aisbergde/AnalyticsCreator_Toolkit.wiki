@@ -1,6 +1,6 @@
 - [objects to compare](#objects-to-compare)
-  - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
   - [simple objects to compare by name](#simple-objects-to-compare-by-name)
+  - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
 - [data comparing tools](#data-comparing-tools)
   - [Visual Studio - SQL Server Data Tools](#visual-studio---sql-server-data-tools)
     - [isues and open questions](#isues-and-open-questions)
@@ -26,16 +26,6 @@ See an example AC tree with some macros, scripts and object scripts:
 
 ![ac_tree_macro_script_objectscript](img/ac_tree_macro_script_objectscript.jpg)
 
-## simple objects to compare by ID
-
-Some objects are used and referenced by ID. Comparing these objects the content per ID should be keept.
-
-- **predfined transformations**  
-[CFG].[PREDEFINED_TRANSFORMATIONS]  
-[PreTransID] need to be used to compare  
-*it the same [PreTransID] has different meaning in different repositories, you have an issue! Try to use the same predefined transformations in all your repositories.* 
-- ... 
-
 ## simple objects to compare by name
 
 Some objects are used and referenced by Name. The name should be used to compare these objects, but not the ID
@@ -52,6 +42,16 @@ compare by [Name]
 compare by [Param_Name]
 - **skripts**  
 [CFG].[SCRIPTS]
+
+## simple objects to compare by ID
+
+Some objects are used and referenced by ID. Comparing these objects the content per ID should be keept.
+
+- **predfined transformations**  
+[CFG].[PREDEFINED_TRANSFORMATIONS]  
+[PreTransID] need to be used to compare  
+*it the same [PreTransID] has different meaning in different repositories, you have an issue! Try to use the same predefined transformations in all your repositories.* 
+- ... 
 
 # data comparing tools
 
