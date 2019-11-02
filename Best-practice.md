@@ -182,13 +182,21 @@ This happens. Bug or Feature?
 
 ![](img/ac_import_04.jpg)
 
-It should not happen that a persisted table will persist different transformations at the same time. We will create a bug entry:
+It should not happen that a persisted table will persist different transformations at the same time. 
+
+Here is a list of related bugtracker entries:
 
 - [ ] [0000298: Cloud import - a second source for the same persisted table is created on a repeated import](https://www.analyticscreator.com/mantisbt/view.php?id=298)
+- [ ] [0000299: Cloud export import - singe tables without predecessors are not imported](https://www.analyticscreator.com/mantisbt/view.php?id=299)
+- [ ] 	[0000073: Cloud Import/Export - Austausch mit anderen AC Anwendern, GIT](https://www.analyticscreator.com/mantisbt/view.php?id=73)
+- [ ] 	[0000015: Export and Import Repository to and from file](https://www.analyticscreator.com/mantisbt/view.php?id=15)
+- [ ] 	[0000071: Cloud Import/Export von Parameter-Definitionen](https://www.analyticscreator.com/mantisbt/view.php?id=71)
 
+todo:
 
-There are some bugs:
-- Tables without predecessors are not imported.
+I need to investigate, but I will do this after implementation of [0000015: Export and Import Repository to and from file](https://www.analyticscreator.com/mantisbt/view.php?id=15)
+- [ ] are used predefined transformations exported and imported?
+- [ ] are used macros exported and imported?
 
 
 # Bugtracker
