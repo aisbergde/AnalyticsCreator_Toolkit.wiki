@@ -22,10 +22,10 @@ The Repository for the [[RepoManipulator]]
 ## TemplateAisbergDe.sql
 
 A template of the github user aisbergde. It contains:
-- some transformations, tables and scripts
+- some transformations, tables and scripts  
   ![](img/ac_template_tables_scripts.jpg)
 - alternative parameter settings
-- additional or changed macros snf object scripts
+- additional or changed macros snf object scripts  
   ![](img/ac_template_macros_object_scripts.jpg)
-- additional predefined transformations
+- additional predefined transformations  
   ![](img/ac_template_predefined_transformations.jpg)
