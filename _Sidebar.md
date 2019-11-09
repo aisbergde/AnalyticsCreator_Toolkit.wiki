@@ -1,4 +1,4 @@
-- [[Best practice]]
+- [[Best practice working with AnalyticsCreator]]
 - [[Repositories in this project]]
 - [[How to compare repositories]]
 - [[RepoManipulator]]
