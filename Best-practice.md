@@ -128,7 +128,7 @@ But much more easy is to use template repositories! Include also this hidden par
 Use template repositories:
 - adapt them as required
 - change and add settings
-- compare them against new created repositories: [[How to compare repositories]]
+- **compare template repositories against new created repositories:** [[How to compare repositories]]
 
 ### simple objects to compare by name
 
@@ -190,11 +190,13 @@ Here is a list of related bugtracker entries:
 - [ ] [0000299: Cloud export import - singe tables without predecessors are not imported](https://www.analyticscreator.com/mantisbt/view.php?id=299)
 - [ ] 	[0000073: Cloud Import/Export - Austausch mit anderen AC Anwendern, GIT](https://www.analyticscreator.com/mantisbt/view.php?id=73)
 - [ ] 	[0000015: Export and Import Repository to and from file](https://www.analyticscreator.com/mantisbt/view.php?id=15)
-- [ ] 	[0000071: Cloud Import/Export von Parameter-Definitionen](https://www.analyticscreator.com/mantisbt/view.php?id=71)
+- [x] 	[0000071: Cloud Import/Export von Parameter-Definitionen](https://www.analyticscreator.com/mantisbt/view.php?id=71)  
+  Solution: compare template repositories against new created repositories: [[How to compare repositories]]
 
 todo:
 
-I need to investigate, but I will do this after implementation of [0000015: Export and Import Repository to and from file](https://www.analyticscreator.com/mantisbt/view.php?id=15)
+I need to investigate, but I will do this after implementation of  
+[0000015: Export and Import Repository to and from file](https://www.analyticscreator.com/mantisbt/view.php?id=15)
 - [ ] are used predefined transformations exported and imported?
 - [ ] are used macros exported and imported?
 
