@@ -126,9 +126,11 @@ But much more easy is to use template repositories! Include also this hidden par
 
 ## Template repositories
 Use template repositories:
-- adapt them as required
-- change and add settings
-- **compare template repositories against new created repositories:** [[How to compare repositories]]
+- open a template containing your settings and default objects and use "Save AS ..."
+- existing new projects:
+  - adapt them as required
+  - change and add settings
+  - **compare template repositories against new created repositories:** [[How to compare repositories]]
 
 ### simple objects to compare by name
 
@@ -200,6 +202,60 @@ I need to investigate, but I will do this after implementation of
 - [ ] are used predefined transformations exported and imported?
 - [ ] are used macros exported and imported?
 
+# stored procedures existing in each repository
+
+Each repository contains some usefull stored procedures to manipulate the repository.
+
+ToDo: describe some of these procedures.
+
+# stored procedures existing in each generated DWH
+
+## [CFG].[COMPRESS_HISTORY]
+
+```sql
+CREATE PROCEDURE [CFG].[COMPRESS_HISTORY]
+	@Schema sysname, @Table sysname, @Keys nvarchar(4000), 
+	@IgnoreFields nvarchar(4000) = NULL, @ValidToMode bit = 0, @Do bit = 0, 
+	@ID_Field sysname = 'SATZ_ID', @DateFrom_Field sysname = 'DAT_VON_HIST', @DateTo_Field sysname = 'DAT_BIS_HIST'	
+	AS
+BEGIN
+/*
+	This procedure can be used to compress the data in historizised table. 
+	Initial State:
+	PK	FROM	TO		FIELD1	FIELD2	FIELD3
+	---------------------------------------
+	1	01.01	05.01	A		B		C
+	1	05.01	10.01	A		B		C
+	1	10.01	20.01	A		B		C
+	1	20.01	25.01	A		D		E
+	1	25.01	30.01	A		D		E
+	1	30.01	31.12	F		D		E
+
+	Result State:
+	PK	FROM	TO		FIELD1	FIELD2	FIELD3
+	---------------------------------------
+	1	01.01	20.01	A		B		C
+	1	20.01	30.01	A		D		E
+	1	30.01	31.12	F		D		E
+
+	Parameters:
+	@Schema: table schema
+	@Table: table name
+	@Keys: comma-separated list of PK fields, for example 'InvoiceID,PosNr'
+	@IgnoreFields: comma separatet list of column names which will be ignored during comparison. 
+			If you don't need to track changes in the specific field, you can add this field to the list 
+			and the field change history will be deleted
+	@Do: 1 - make changes, 0 - output SQL Command only, default - 0
+	@ValidToMode: 1 if the DateFrom of the next record is equal to DateFrom of previous recors, 
+			otherwise 0 (see HIST_VALID_TO_MODE parameter), default - 0
+	@ID_Field: name of surrogate key field, default - SATZ_ID
+	@DateFrom_Field: name of DateFrom field, default  DAT_VON_HIST
+	@DateTo_Field: name of DateTo field, default - DAT_BIS_HIST
+	
+	Example:
+	EXEC CFG.COMPRESS_HISTORY 'STG', 'ORGANIZATION_HIERARCHY', 'ID'
+*/
+```
 
 # Bugtracker
 

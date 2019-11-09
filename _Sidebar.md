@@ -1,4 +1,4 @@
 - [[Best practice]]
-- [[Ropositories in this project]]
+- [[Repositories in this project]]
 - [[How to compare repositories]]
 - [[RepoManipulator]]
