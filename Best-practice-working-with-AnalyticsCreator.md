@@ -7,10 +7,6 @@
   - [Template repositories](#template-repositories)
     - [simple objects to compare by name](#simple-objects-to-compare-by-name)
     - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
-- [AC Cloud: Export and Import](#ac-cloud-export-and-import)
-- [stored procedures existing in each repository](#stored-procedures-existing-in-each-repository)
-- [stored procedures existing in each generated DWH](#stored-procedures-existing-in-each-generated-dwh)
-  - [[CFG].[COMPRESS_HISTORY]](#cfgcompress_history)
 - [Macros](#macros)
     - [todo:](#todo)
 - [placeholders](#placeholders)
@@ -20,6 +16,10 @@
   - [{AggregationName}](#aggregationname)
   - [{AggregationStatement}](#aggregationstatement)
 - [SSAS Tabular Measure defintion](#ssas-tabular-measure-defintion)
+- [AC Cloud: Export and Import](#ac-cloud-export-and-import)
+- [stored procedures existing in each repository](#stored-procedures-existing-in-each-repository)
+- [stored procedures existing in each generated DWH](#stored-procedures-existing-in-each-generated-dwh)
+  - [[CFG].[COMPRESS_HISTORY]](#cfgcompress_history)
 - [Bugtracker](#bugtracker)
 
 
@@ -172,6 +172,77 @@ Some objects are used and referenced by ID. Comparing these objects the content 
 [PreTransID] need to be used to compare  
 *it the same [PreTransID] has different meaning in different repositories, you have an issue! Try to use the same predefined transformations in all your repositories.* 
 
+# Macros
+
+**Maros can be nested!**
+
+Makros are defined in the tree:
+
+Makros can be used as a placeholder for code tables, transformations (, ...?)
+- to shorten the code
+- to ensure the usage of the same code in different places
+
+Here is an example to generate a hashcode, a standard Macro "GetVaultHash" is used by AC, but the code can be modified. Here is my personal default which is different from the AC default:
+
+```sql
+CONVERT(CHAR(32), HASHBYTES('MD5', LOWER(CONCAT(N'',:1, '|~|', :2, '|~|', :3, '|~|', :4, '|~|', :5, '|~|', :6, '|~|', :7, '|~|', :8, '|~|', :9, '|~|', :10, '|~|', :11, '|~|', :12, '|~|', :13, '|~|', :14, '|~|', :15, '|~|', :16, '|~|', :17, '|~|', :18, '|~|', :19, '|~|', :20, '|~|'))), 2)
+```
+
+- :1, :2, ... Parameters 
+
+### todo:
+
+- [ ] what is the effect of "Language"?  
+DAX, MDX, SSIS, T-SQL  
+in the past I used only "T-SQL"
+- [ ] "Refernced Tabele"  
+How to use this? any example?
+
+# placeholders
+
+- [ ] where these placeholders can be used?
+
+## {TableName}
+
+example in SSAS Tabular measure:  
+``COUNTROWS('{TableName}')``
+
+## {ColumnName}; @this
+
+- [ ] both should be equivalent (are they?)
+- [ ] wie erfolgt die Auflösung in SSAS Tabular Definitionen?
+
+reference to the current source row, in T-SQL this usage
+```sql
+MAX(@this)
+OVER 
+(PARTITION BY T1.Mandant, T1.Objekt, T1.ObjektTyp)
+```
+will generate this T-SQL code:
+```sql
+MAX([T1].[Datum_dt])
+OVER 
+(PARTITION BY T1.Mandant, T1.Objekt, T1.ObjektTyp)
+```
+if ``[T1].[Datum_dt]`` is the source column.
+
+## {ColumnNameFull}
+
+- [ ] Unterschied zwischen ColumnName und ColumnNameFull?
+
+## {AggregationName}
+
+- [ ] maybe this is the SSAS Tabular aggregation (Sum, Average, Count, ...)?
+
+## {AggregationStatement}
+
+- [ ] maybe this is the SSAS Tabular aggregation statement?
+
+# SSAS Tabular Measure defintion
+
+- [ ] was bedeutet das?  
+"Im Statement kannst du Aliases auch verwenden, was neben Macros auch viel Erleichterung bringt."
+
 # AC Cloud: Export and Import
 
 Objects with all required predecessors can be exported and imported.
@@ -270,77 +341,6 @@ BEGIN
 	EXEC CFG.COMPRESS_HISTORY 'STG', 'ORGANIZATION_HIERARCHY', 'ID'
 */
 ```
-# Macros
-
-**Maros and placeholders can be nested!**
-
-Makros are defined in the tree:
-
-Makros can be used as a placeholder for code tables, transformations (, ...?)
-- to shorten the code
-- to ensure the usage of the same code in different places
-
-Here is an example to generate a hashcode, a standard Macro "GetVaultHash" is used by AC, but the code can be modified. Here is my personal default which is different from the AC default:
-
-```sql
-CONVERT(CHAR(32), HASHBYTES('MD5', LOWER(CONCAT(N'',:1, '|~|', :2, '|~|', :3, '|~|', :4, '|~|', :5, '|~|', :6, '|~|', :7, '|~|', :8, '|~|', :9, '|~|', :10, '|~|', :11, '|~|', :12, '|~|', :13, '|~|', :14, '|~|', :15, '|~|', :16, '|~|', :17, '|~|', :18, '|~|', :19, '|~|', :20, '|~|'))), 2)
-```
-
-- :1, :2, ... Parameters 
-
-### todo:
-
-- [ ] what is the effect of "Language"?  
-DAX, MDX, SSIS, T-SQL  
-in the past I used only "T-SQL"
-- [ ] "Refernced Tabele"  
-How to use this? any example?
-
-# placeholders
-
-- [ ] where these placeholders can be used?
-
-## {TableName}
-
-example in SSAS Tabular measure:  
-``COUNTROWS('{TableName}')``
-
-## {ColumnName}; @this
-
-- [ ] both should be equivalent (are they?)
-- [ ] wie erfolgt die Auflösung in SSAS Tabular Definitionen?
-
-reference to the current source row, in T-SQL this usage
-```sql
-MAX(@this)
-OVER 
-(PARTITION BY T1.Mandant, T1.Objekt, T1.ObjektTyp)
-```
-will generate this T-SQL code:
-```sql
-MAX([T1].[Datum_dt])
-OVER 
-(PARTITION BY T1.Mandant, T1.Objekt, T1.ObjektTyp)
-```
-if ``[T1].[Datum_dt]`` is the source column.
-
-## {ColumnNameFull}
-
-- [ ] Unterschied zwischen ColumnName und ColumnNameFull?
-
-## {AggregationName}
-
-- [ ] maybe this is the SSAS Tabular aggregation (Sum, Average, Count, ...)?
-
-## {AggregationStatement}
-
-- [ ] maybe this is the SSAS Tabular aggregation statement?
-
-# SSAS Tabular Measure defintion
-
-- [ ] was bedeutet das?  
-"Im Statement kannst du Aliases auch verwenden, was neben Macros auch viel Erleichterung bringt."
-
 # Bugtracker
 
 use the [Bugtracker](https://www.analyticscreator.com/mantisbt/my_view_page.php)
