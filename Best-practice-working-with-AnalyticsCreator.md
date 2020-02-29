@@ -1,13 +1,25 @@
 - [check for a new version on each start](#check-for-a-new-version-on-each-start)
 - [AC Settings](#ac-settings)
   - [SQL Server Settings: LocalDB vs SQL Server](#sql-server-settings-localdb-vs-sql-server)
-  - [Save repositories as Backup or Skript](#save-repositories-as-backup-or-skript)
+  - [~~Save repositories as Backup or Skript~~](#ssave-repositories-as-backup-or-skripts)
 - [New projects](#new-projects)
   - [Configure hidden parameters (HIST_ID_FIELDNAME, HIST_DATEFROM_FIELDNAME, HIST_DATETO_FIELDNAME, VAULT_HUB_FIELDNAME)](#configure-hidden-parameters-hist_id_fieldname-hist_datefrom_fieldname-hist_dateto_fieldname-vault_hub_fieldname)
   - [Template repositories](#template-repositories)
     - [simple objects to compare by name](#simple-objects-to-compare-by-name)
     - [simple objects to compare by ID](#simple-objects-to-compare-by-id)
 - [AC Cloud: Export and Import](#ac-cloud-export-and-import)
+- [stored procedures existing in each repository](#stored-procedures-existing-in-each-repository)
+- [stored procedures existing in each generated DWH](#stored-procedures-existing-in-each-generated-dwh)
+  - [[CFG].[COMPRESS_HISTORY]](#cfgcompress_history)
+- [Macros](#macros)
+    - [todo:](#todo)
+- [placeholders](#placeholders)
+  - [{TableName}](#tablename)
+  - [{ColumnName}; @this](#columnname-this)
+  - [{ColumnNameFull}](#columnnamefull)
+  - [{AggregationName}](#aggregationname)
+  - [{AggregationStatement}](#aggregationstatement)
+- [SSAS Tabular Measure defintion](#ssas-tabular-measure-defintion)
 - [Bugtracker](#bugtracker)
 
 
@@ -45,7 +57,9 @@ As soon as several developers should be able to access the repository at the sam
 
 I also want to use features of SQL Server 2017, that doesn't work with the standard SQL Server 2016 LocalDB.
 
-## Save repositories as Backup or Skript
+## ~~Save repositories as Backup or Skript~~
+
+*Outdated. Currently only the Script method is supported. Backups can only be restored.*
 
 Using **Backups** to save and restore repositories was the only option for a long time:
 - [+] Backups are fast
@@ -256,6 +270,76 @@ BEGIN
 	EXEC CFG.COMPRESS_HISTORY 'STG', 'ORGANIZATION_HIERARCHY', 'ID'
 */
 ```
+# Macros
+
+**Maros and placeholders can be nested!**
+
+Makros are defined in the tree:
+
+Makros can be used as a placeholder for code tables, transformations (, ...?)
+- to shorten the code
+- to ensure the usage of the same code in different places
+
+Here is an example to generate a hashcode, a standard Macro "GetVaultHash" is used by AC, but the code can be modified. Here is my personal default which is different from the AC default:
+
+```sql
+CONVERT(CHAR(32), HASHBYTES('MD5', LOWER(CONCAT(N'',:1, '|~|', :2, '|~|', :3, '|~|', :4, '|~|', :5, '|~|', :6, '|~|', :7, '|~|', :8, '|~|', :9, '|~|', :10, '|~|', :11, '|~|', :12, '|~|', :13, '|~|', :14, '|~|', :15, '|~|', :16, '|~|', :17, '|~|', :18, '|~|', :19, '|~|', :20, '|~|'))), 2)
+```
+
+- :1, :2, ... Parameters 
+
+### todo:
+
+- [ ] what is the effect of "Language"?  
+DAX, MDX, SSIS, T-SQL  
+in the past I used only "T-SQL"
+- [ ] "Refernced Tabele"  
+How to use this? any example?
+
+# placeholders
+
+- [ ] where these placeholders can be used?
+
+## {TableName}
+
+example in SSAS Tabular measure:  
+``COUNTROWS('{TableName}')``
+
+## {ColumnName}; @this
+
+- [ ] both should be equivalent (are they?)
+- [ ] wie erfolgt die Auflösung in SSAS Tabular Definitionen?
+
+reference to the current source row, in T-SQL this usage
+```sql
+MAX(@this)
+OVER 
+(PARTITION BY T1.Mandant, T1.Objekt, T1.ObjektTyp)
+```
+will generate this T-SQL code:
+```sql
+MAX([T1].[Datum_dt])
+OVER 
+(PARTITION BY T1.Mandant, T1.Objekt, T1.ObjektTyp)
+```
+if ``[T1].[Datum_dt]`` is the source column.
+
+## {ColumnNameFull}
+
+- [ ] Unterschied zwischen ColumnName und ColumnNameFull?
+
+## {AggregationName}
+
+- [ ] maybe this is the SSAS Tabular aggregation (Sum, Average, Count, ...)?
+
+## {AggregationStatement}
+
+- [ ] maybe this is the SSAS Tabular aggregation statement?
+
+# SSAS Tabular Measure defintion
+
+- [ ] was bedeutet das?  
+"Im Statement kannst du Aliases auch verwenden, was neben Macros auch viel Erleichterung bringt."
 
 # Bugtracker
 
