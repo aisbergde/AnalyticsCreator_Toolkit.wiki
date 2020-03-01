@@ -228,7 +228,9 @@ if ``[T1].[Datum_dt]`` is the source column.
 
 ## {ColumnNameFull}
 
-- [ ] Unterschied zwischen ColumnName und ColumnNameFull?
+full qualified OLAP column name:  
+``[TableName].[ColumnName]`` for multidimensional OLAP  
+``'TableName'[ColumnName]`` for tabular OLAP
 
 ## {AggregationName}
 
